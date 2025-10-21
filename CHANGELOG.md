@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.1.1](https://github.com/hiddentao/lcoview/compare/v1.1.0...v1.1.1) (2025-10-21)
+
+
+### Bug Fixes
+
+* resolve template loading path for global npm installations ([46d7586](https://github.com/hiddentao/lcoview/commit/46d75860fbfb6398a6ac2cdbffdb0f841ead2cc9))
+
 ## 1.1.0 (2025-10-01)
 
 
