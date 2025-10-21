@@ -6,9 +6,24 @@ import { fileURLToPath } from "node:url"
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 
+function findPackageRoot(startDir: string): string {
+  let currentDir = startDir
+
+  while (currentDir !== dirname(currentDir)) {
+    const packageJsonPath = join(currentDir, "package.json")
+    if (existsSync(packageJsonPath)) {
+      return currentDir
+    }
+    currentDir = dirname(currentDir)
+  }
+
+  throw new Error("Could not find package.json in any parent directory")
+}
+
 export async function loadTemplate(templateName: string): Promise<string> {
+  const packageRoot = findPackageRoot(__dirname)
   const paths = [
-    join(__dirname, "../../templates", templateName),
+    join(packageRoot, "templates", templateName),
     join(process.cwd(), "templates", templateName),
   ]
 

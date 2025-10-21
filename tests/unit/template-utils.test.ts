@@ -3,10 +3,17 @@ import { loadTemplate, renderTemplate } from "../../src/utils/template.js"
 
 describe("Template Utils", () => {
   describe("loadTemplate", () => {
-    test("loads existing template", async () => {
+    test("loads index.html template from package root", async () => {
       const template = await loadTemplate("index.html")
       expect(template).toContain("{{SUMMARY}}")
       expect(template).toContain("{{FILE_ROWS}}")
+    })
+
+    test("loads file.html template from package root", async () => {
+      const template = await loadTemplate("file.html")
+      expect(template).toContain("{{FILE_PATH}}")
+      expect(template).toContain("{{FILE_STATS}}")
+      expect(template).toContain("{{SOURCE_CODE}}")
     })
 
     test("throws error for non-existent template", async () => {
