@@ -127,19 +127,19 @@ export class LcovParser {
       lines: {
         total: totalLines,
         covered: coveredLines,
-        percentage: totalLines > 0 ? (coveredLines / totalLines) * 100 : 0,
+        percentage: totalLines > 0 ? (coveredLines / totalLines) * 100 : 100,
       },
       functions: {
         total: totalFunctions,
         covered: coveredFunctions,
         percentage:
-          totalFunctions > 0 ? (coveredFunctions / totalFunctions) * 100 : 0,
+          totalFunctions > 0 ? (coveredFunctions / totalFunctions) * 100 : 100,
       },
       branches: {
         total: totalBranches,
         covered: coveredBranches,
         percentage:
-          totalBranches > 0 ? (coveredBranches / totalBranches) * 100 : 0,
+          totalBranches > 0 ? (coveredBranches / totalBranches) * 100 : 100,
       },
     }
   }
