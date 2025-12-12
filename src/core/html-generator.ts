@@ -50,15 +50,15 @@ export class HtmlGenerator {
         const linePercent =
           file.lines.found > 0
             ? ((file.lines.hit / file.lines.found) * 100).toFixed(2)
-            : "0.00"
+            : "100.00"
         const funcPercent =
           file.functions.found > 0
             ? ((file.functions.hit / file.functions.found) * 100).toFixed(2)
-            : "0.00"
+            : "100.00"
         const branchPercent =
           file.branches.found > 0
             ? ((file.branches.hit / file.branches.found) * 100).toFixed(2)
-            : "0.00"
+            : "100.00"
 
         const fileName = this.getHtmlFileName(file.path)
         const lineClass = this.getCoverageClass(Number.parseFloat(linePercent))
@@ -91,15 +91,15 @@ export class HtmlGenerator {
     const linePercent =
       file.lines.found > 0
         ? ((file.lines.hit / file.lines.found) * 100).toFixed(2)
-        : "0.00"
+        : "100.00"
     const funcPercent =
       file.functions.found > 0
         ? ((file.functions.hit / file.functions.found) * 100).toFixed(2)
-        : "0.00"
+        : "100.00"
     const branchPercent =
       file.branches.found > 0
         ? ((file.branches.hit / file.branches.found) * 100).toFixed(2)
-        : "0.00"
+        : "100.00"
 
     const statsHtml = `
         <div class="stat-item">
